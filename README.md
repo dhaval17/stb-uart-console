@@ -6,13 +6,14 @@ adapter shows garbage. A cheap USB logic analyzer plus sigrok decodes it cleanly
 
 - [REQUIREMENTS.md](REQUIREMENTS.md) — hardware and software you need
 - [WIRING.md](WIRING.md) — how to connect the wires
+- [install.sh](install.sh) — install the required packages
 - [live-console.sh](live-console.sh) — start the live console
 
 ## Quick start
 
 ```bash
 # 1. install the software (see REQUIREMENTS.md)
-sudo apt install sigrok-cli sigrok-firmware-fx2lafw
+./install.sh            # add --gui for PulseView, --dry-run to preview
 
 # 2. wire the analyzer to the box (see WIRING.md), box powered OFF
 

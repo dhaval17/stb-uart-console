@@ -24,13 +24,20 @@ Tested on Ubuntu with:
 | `libsigrokdecode4` | 0.5.3 | (dependency) UART decoder |
 | `sigrok-firmware-fx2lafw` | 0.1.7 | Firmware sigrok uploads to FX2-based analyzers |
 
-Install:
+Install with the script (Debian/Ubuntu). It skips packages that are already
+installed, reloads the udev rules, and checks that the analyzer is detected:
+
+```bash
+./install.sh             # sigrok-cli + fx2lafw firmware
+./install.sh --gui       # also PulseView, a graphical waveform viewer
+./install.sh --dry-run   # show what it would do, change nothing
+```
+
+Or by hand:
 
 ```bash
 sudo apt install sigrok-cli sigrok-firmware-fx2lafw
 ```
-
-Optional: `pulseview` for a graphical view of the waveform.
 
 ## Permissions
 
