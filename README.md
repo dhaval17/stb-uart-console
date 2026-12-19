@@ -23,6 +23,34 @@ adapter shows garbage. A cheap USB logic analyzer plus sigrok decodes it cleanly
 
 Stop the console with any key or Ctrl-C.
 
+![Wiring from the set-top box to the logic analyzer](docs/images/wiring-box-to-analyzer.png)
+
+## Screenshots
+
+What a normal (non-inverting) USB-serial adapter shows at 115200 baud:
+
+![Garbled console through a PL2303 adapter](docs/images/pl2303-garbled-console.png)
+
+The same boot decoded by `live-console.sh` through the logic analyzer:
+
+![Live console: start of the boot log](docs/images/live-console-boot.png)
+
+![Live console: flash, tuner and video init](docs/images/live-console-tuner.png)
+
+![Live console: application start](docs/images/live-console-app-start.png)
+
+The signal itself: the pin idles low (red); inverted, it is a normal 115200
+8N1 frame (green) decoding to `\r\nLZMA`:
+
+![Inverted UART waveform](docs/images/inverted-uart-waveform.png)
+
+Console activity over the boot, with markers from the decoded log:
+
+![Boot activity timeline](docs/images/boot-activity-timeline.png)
+
+The images are rendered from real captures: the terminal views from the
+decoded bytes, the plots from the raw 1 MS/s samples.
+
 ## Console settings
 
 | Setting | Value |
